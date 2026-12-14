@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELEVATE – Mental Health Awareness and Verified Helpline Directory</title>
+  <meta name="description" content="ELEVATE by CSE students of CIT Gubbi: Mental Health Awareness, 22 Wellness Tools, Six-Language Support, and Verified Indian Helpline Directory.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <!-- 1. Sticky Navigation Bar & Utility Strip -->
+  <div id="site-header-slot"></div>
+
+  <main id="main-content">
+    <!-- 2. Hero Banner -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="fade-in">
+          <span class="eyebrow" data-i18n="hero.eyebrow">CIT Gubbi CSE Community &amp; Societal Project</span>
+          <h1 id="hero-heading">
+            <span data-i18n="hero.title">ELEVATE</span><br>
+            <span style="font-size:0.64em;color:var(--forest);" data-i18n="hero.tagline">Every Person. Every Profession. Every Generation.</span>
+          </h1>
+          <p class="lead" data-i18n="hero.subtitle">
+            Your Mind Matters. You Matter. Awareness, verified Indian helplines, and gentle everyday wellness tools in six languages.
+          </p>
+          <div class="hero-pills">
+            <span class="pill pill-sage" data-i18n="hero.msg1">Your Mind Matters. You Matter.</span>
+            <span class="pill pill-blue" data-i18n="hero.msg2">Awareness. Support. Connection.</span>
+            <span class="pill pill-pink" data-i18n="hero.msg3">It is okay to ask for help.</span>
+          </div>
+          <div class="btn-group">
+            <a href="/pages/understand.html" class="btn btn-primary" data-i18n="hero.btnExplore">Explore Mental Health</a>
+            <a href="/pages/find-help.html" class="btn btn-secondary" data-i18n="hero.btnHelp">Find Help Now</a>
+            <a href="/pages/wellness.html" class="btn btn-soft">Wellness Corner (22 Tools)</a>
+          </div>
+        </div>
+        <div class="hero-visual fade-in">
+          <img src="/assets/images/hero_community.svg" alt="Diverse community members across ages and professions connecting peacefully in a green park">
+          <div class="hero-caption">
+            <span><strong>Verified 24/7 Support:</strong> Tele-MANAS <a href="tel:14416"><strong>14416</strong></a></span>
+            <span class="badge badge-verified">6 Languages Supported</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Introduction Video (with facility to add own 1-minute video) -->
+    <section class="section bg-white" id="intro-video-section" aria-labelledby="video-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">1-Minute Overview</span>
+          <h2 id="video-heading" data-i18n="section.videoTitle">Why Mental Health Matters — 1-Minute Introduction</h2>
+          <p class="lead" data-i18n="section.videoDesc">Learn what mental health is, why caring for it matters for every age and occupation, and how ELEVATE connects you to verified support.</p>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-screen" id="intro-video-stage">
+            <div id="custom-video-container" hidden>
+              <video id="custom-intro-video" controls playsinline preload="metadata">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div id="storyboard-player">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <span class="badge badge-info" id="storyboard-badge">Slide 1 of 4 • 0:00 / 1:00</span>
+                <span id="storyboard-timer" style="font-weight:700;font-variant-numeric:tabular-nums;">60s</span>
+              </div>
+              <div style="margin:24px 0;">
+                <h3 id="storyboard-title" style="color:#ffffff;font-size:1.55rem;">What Is Mental Health?</h3>
+                <p id="storyboard-body" style="color:#e4f0e6;font-size:1.05rem;line-height:1.7;">
+                  Mental health is how we think, feel, handle stress, connect with others, and make everyday choices. Just like physical health, everyone has mental health every single day.
+                </p>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-secondary btn-sm" id="play-intro-storyboard">Play 1-Min Guided Intro</button>
+                <button type="button" class="btn btn-soft btn-sm" id="stop-intro-storyboard">Stop</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-details">
+            <h3>What This 1-Minute Introduction Covers</h3>
+            <ul style="margin:0;padding-left:18px;color:var(--ink-muted);display:grid;gap:8px;">
+              <li><strong>What mental health is:</strong> Everyday emotional, psychological, and social well-being.</li>
+              <li><strong>Why it matters:</strong> It touches students, drivers, farmers, employees, homemakers, and elders alike.</li>
+              <li><strong>How ELEVATE helps:</strong> Trusted awareness, 22 self-care tools, and TrustTrack-verified Indian helplines.</li>
+            </ul>
+            <div class="notice-box" style="margin-top:6px;">
+              <strong>Add Your Own 1-Minute CIT Video:</strong> Upload a local <code>.mp4</code>/<code>.webm</code> file below to preview it immediately, or set a permanent URL in the <a href="/pages/admin.html">Admin Dashboard</a>.
+              <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <label for="local-intro-video-input" class="sr-only">Choose 1-minute MP4 or WebM video file</label>
+                <input type="file" id="local-intro-video-input" accept="video/mp4,video/webm" class="form-control" style="max-width:290px;min-height:38px;padding:6px;">
+                <button type="button" class="btn btn-soft btn-sm" id="reset-storyboard-btn" hidden>Use Guided Storyboard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mental Health for Everyone -->
+    <section class="section bg-sage" id="everyone-section" aria-labelledby="everyone-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">14 Communities &amp; Occupations</span>
+          <h2 id="everyone-heading" data-i18n="section.everyoneTitle">Mental Health for Everyone</h2>
+          <p class="lead" data-i18n="section.everyoneDesc">Practical, respectful support tailored to everyday realities across professions and generations.</p>
+        </div>
+        <div class="grid-4" id="home-everyone-grid"></div>
+        <div style="margin-top:28px;text-align:center;">
+          <a href="/pages/everyone.html" class="btn btn-primary" data-i18n="btn.viewAll">Explore All 14 Communities</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Understand Mental Health -->
+    <section class="section bg-white" id="understand-section" aria-labelledby="understand-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">10 Detailed Topic Guides</span>
+          <h2 id="understand-heading" data-i18n="section.understandTitle">Understand Mental Health</h2>
+          <p class="lead" data-i18n="section.understandDesc">Clear, non-diagnostic guides covering signs, self-care, supporting loved ones, and trusted references.</p>
+        </div>
+        <div class="grid-3" id="home-understand-grid"></div>
+        <div style="margin-top:28px;text-align:center;">
+          <a href="/pages/understand.html" class="btn btn-primary">Read All 10 Topic Guides</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Wellness Corner -->
+    <section class="section bg-lavender" id="wellness-section" aria-labelledby="wellness-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">22 Interactive Self-Care Tools</span>
+          <h2 id="wellness-heading" data-i18n="section.wellnessTitle">Wellness Corner</h2>
+          <p class="lead" data-i18n="section.wellnessDesc">22 interactive breathing, meditation, grounding, journaling, focus, and habit tools — private on your device.</p>
+        </div>
+        <div class="grid-3" id="home-wellness-grid">
+          <article class="card">
+            <img src="/assets/images/meditation_peace.svg" alt="Person practising calm meditation outdoors" class="card-img">
+            <div class="card-body">
+              <span class="badge badge-lavender">Mind &amp; Breath</span>
+              <h3>Breathing, Meditation &amp; 5-4-3-2-1 Grounding</h3>
+              <p>Guided Deep, Box, and 4-7-8 breathing with animated circle, voice instructions, relaxing soundscapes, and audio completion alerts.</p>
+              <div class="card-footer">
+                <a href="/pages/wellness.html#breathing" class="btn btn-primary btn-sm">Open Breathing &amp; Meditation</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="/assets/images/nature_peace.svg" alt="Peaceful lake and green forest nature landscape" class="card-img">
+            <div class="card-body">
+              <span class="badge badge-info">100% On-Device Privacy</span>
+              <h3>Private Journal, Mood Check-In &amp; Worry to Action</h3>
+              <p>Reflect safely with prompts stored strictly in your browser—never uploaded to any server—plus actionable daily goal planners.</p>
+              <div class="card-footer">
+                <a href="/pages/wellness.html#journal" class="btn btn-primary btn-sm">Open Private Journal</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="/assets/images/students.jpg" alt="Students taking a balanced study break outdoors" class="card-img">
+            <div class="card-body">
+              <span class="badge badge-verified">Focus &amp; Routines</span>
+              <h3>Pomodoro, Exam Relief, Digital Detox &amp; Habit Tracker</h3>
+              <p>25-minute focus timers, work-break timers, sleep checklists, gentle desk stretches, and healthy daily habit tracking.</p>
+              <div class="card-footer">
+                <a href="/pages/wellness.html#pomodoro" class="btn btn-primary btn-sm">Explore All 22 Tools</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Find Help – Searchable Verified Helpline Directory -->
+    <section class="section bg-white" id="find-help-section" aria-labelledby="find-help-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">TrustTrack Verified Directory</span>
+          <h2 id="find-help-heading" data-i18n="section.findHelpTitle">Find Verified Help Across India</h2>
+          <p class="lead" data-i18n="section.findHelpDesc">Search TrustTrack-verified government and non-profit helplines by state, language, and support type — no login required.</p>
+        </div>
+
+        <form class="filter-bar" id="home-helpline-filter" role="search" aria-label="Quick search verified helplines">
+          <div class="form-field">
+            <label for="home-help-q">Search Organization or Number</label>
+            <input type="search" id="home-help-q" class="form-control" placeholder="e.g. Tele-MANAS, 14416, NIMHANS">
+          </div>
+          <div class="form-field">
+            <label for="home-help-lang">Language</label>
+            <select id="home-help-lang" class="form-control">
+              <option value="all">All Languages</option>
+              <option value="English">English</option>
+              <option value="Kannada">Kannada</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Malayalam">Malayalam</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="home-help-state">State / Region</label>
+            <select id="home-help-state" class="form-control">
+              <option value="all">All India &amp; States</option>
+              <option value="Karnataka">Karnataka (incl. Pan-India)</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Pan-India">Pan-India Only</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <button type="submit" class="btn btn-primary">Search Helplines</button>
+          </div>
+        </form>
+
+        <div class="grid-3" id="home-helplines-grid"></div>
+        <div style="margin-top:26px;text-align:center;">
+          <a href="/pages/find-help.html" class="btn btn-secondary">Open Smart Support Finder &amp; Full Directory</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MindWatch -->
+    <section class="section bg-blue" id="mindwatch-section" aria-labelledby="mindwatch-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Verified News &amp; Global Updates</span>
+          <h2 id="mindwatch-heading" data-i18n="section.mindwatchTitle">MindWatch — Mental Health News &amp; Initiatives</h2>
+          <p class="lead" data-i18n="section.mindwatchDesc">Real updates from WHO, MoHFW Tele-MANAS, NIMHANS, and community initiatives with original sources.</p>
+        </div>
+        <div class="grid-3" id="home-news-grid"></div>
+        <div style="margin-top:26px;text-align:center;">
+          <a href="/pages/mindwatch.html" class="btn btn-primary">View All MindWatch Updates</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Our Activities -->
+    <section class="section bg-cream" id="activities-section" aria-labelledby="activities-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Community Outreach &amp; Stories</span>
+          <h2 id="activities-heading" data-i18n="section.activitiesTitle">Our Community &amp; Activities</h2>
+          <p class="lead" data-i18n="section.activitiesDesc">Workshops, campus outreach, awareness posters, and stories of hope led by CIT Gubbi students.</p>
+        </div>
+        <div class="grid-3" id="home-activities-grid"></div>
+        <div style="margin-top:26px;text-align:center;">
+          <a href="/pages/community.html" class="btn btn-secondary">Explore Community Programmes &amp; Posters</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Talk to an Expert -->
+    <section class="section bg-white" id="expert-section" aria-labelledby="expert-heading">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <span class="eyebrow">Professional Guidance Directory</span>
+          <h2 id="expert-heading" data-i18n="section.expertTitle">Talk to an Expert</h2>
+          <p class="lead" data-i18n="section.expertDesc">Understand qualified mental health professionals and free or low-cost verified services across India.</p>
+          <p style="color:var(--ink-muted);">
+            ELEVATE does not itself provide therapy, psychiatric diagnosis, or counselling. Instead, we help you understand the roles of psychiatrists, clinical psychologists, and counsellors, and connect you with official services like <strong>Tele-MANAS (14416)</strong>, <strong>NIMHANS</strong>, <strong>District Mental Health Programme (DMHP)</strong> clinics, and <strong>TISS iCALL</strong>.
+          </p>
+          <div class="btn-group">
+            <a href="/pages/experts.html" class="btn btn-primary">Learn About Qualified Professionals</a>
+            <a href="/pages/find-help.html" class="btn btn-soft">Find Free / Low-Cost Services</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="/assets/images/healthcare_workers.svg" alt="Qualified healthcare professionals collaborating calmly" class="card-img">
+          <div class="card-body">
+            <h3>Finding Qualified, Registered Support</h3>
+            <p>Look for NMC-registered psychiatrists or RCI-registered clinical psychologists, or start safely with government-run Tele-MANAS (14416) for free guidance and local referrals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Daily Wellness Tip, Myth vs Fact, Awareness Quiz & Little Acts Challenge -->
+    <section class="section bg-pink" id="engage-section" aria-labelledby="engage-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive Daily Engagement</span>
+          <h2 id="engage-heading" data-i18n="section.engageTitle">Daily Wellness Tip, Myth vs Fact, Quiz &amp; Little Acts</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-body">
+              <span class="badge badge-verified">Daily Wellness Tip</span>
+              <h3 id="home-tip-title">Loading today’s tip...</h3>
+              <p id="home-tip-body">Small everyday actions nurture lasting emotional steadiness.</p>
+              <div class="card-footer">
+                <button type="button" class="btn btn-soft btn-sm" id="home-next-tip-btn">Next Tip</button>
+                <a href="/pages/wellness.html#little-acts" class="btn btn-primary btn-sm">Try Little Acts Challenge</a>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <span class="badge badge-pink">Myth vs Fact Spotlight</span>
+              <h3 id="home-myth-statement">Loading Myth vs Fact...</h3>
+              <p id="home-myth-answer" hidden></p>
+              <div class="card-footer">
+                <button type="button" class="btn btn-primary btn-sm" id="home-reveal-myth-btn">Reveal Fact</button>
+                <button type="button" class="btn btn-soft btn-sm" id="home-next-myth-btn">Another Card</button>
+                <a href="/pages/awareness.html#quiz" class="btn btn-secondary btn-sm">Take Educational Quiz</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. About ELEVATE -->
+    <section class="section bg-white" id="about-section" aria-labelledby="about-heading">
+      <div class="container grid-2" style="align-items:center;">
+        <div class="card">
+          <img src="/assets/images/community_workshop.svg" alt="CIT Gubbi CSE students collaborating on community mental health awareness" class="card-img">
+        </div>
+        <div>
+          <span class="eyebrow">CIT Gubbi Societal Initiative</span>
+          <h2 id="about-heading" data-i18n="section.aboutTitle">About ELEVATE — CIT Gubbi</h2>
+          <p style="color:var(--ink-muted);">
+            ELEVATE is a Community &amp; Societal Project created by Computer Science &amp; Engineering (CSE) students at <strong>Channabasaveshwara Institute of Technology (CIT), Gubbi</strong>. Our mission is simple: bridge awareness gaps across Kannada, Hindi, Telugu, Tamil, Malayalam, and English while ensuring every helpline number is verified and accountable through <strong>TrustTrack</strong>.
+          </p>
+          <div class="notice-box" style="margin-bottom:18px;">
+            <strong>Privacy-First Commitment:</strong> Personal journals, mood check-ins, and habit logs stay strictly on your own device. No public registration is ever required to find help.
+          </div>
+          <div class="btn-group">
+            <a href="/pages/about.html" class="btn btn-primary">Read Our Story &amp; Team Mission</a>
+            <a href="/pages/awareness.html" class="btn btn-soft">Download Posters &amp; Guides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Helpline Details Modal -->
+  <div class="modal-backdrop" id="helpline-modal" role="dialog" aria-modal="true" aria-labelledby="helpline-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="helpline-modal-close" aria-label="Close details">&times;</button>
+      <div id="helpline-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 12b. Footer -->
+  <div id="site-footer-slot"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/translations-data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/accessibility.js"></script>
+  <script src="/js/audio-engine.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

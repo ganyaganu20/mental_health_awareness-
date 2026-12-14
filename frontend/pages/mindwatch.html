@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindWatch – Mental Health News & Current Affairs – ELEVATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <div id="site-header-slot"></div>
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Section 11 • Verified Sources Only</span>
+        <h1 data-i18n="section.mindwatchTitle">MindWatch — Mental Health News &amp; Initiatives</h1>
+        <p data-i18n="section.mindwatchDesc">Real updates from WHO, MoHFW Tele-MANAS, NIMHANS, and awareness initiatives with publication dates and original source links.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <form class="filter-bar" id="mw-filter-form">
+          <div class="form-field">
+            <label for="mw-search">Search Headlines or Sources</label>
+            <input type="search" id="mw-search" class="form-control" placeholder="e.g. Tele-MANAS, WHO, Workplace, Student...">
+          </div>
+          <div class="form-field">
+            <label for="mw-tag">Topic Area</label>
+            <select id="mw-tag" class="form-control">
+              <option value="all">All Topics</option>
+              <option value="Indian Mental Health News">Indian Mental Health News</option>
+              <option value="Government Initiatives">Government Initiatives</option>
+              <option value="WHO Updates">WHO Updates</option>
+              <option value="Workplace Wellness">Workplace Wellness</option>
+              <option value="Student Mental Health">Student Mental Health</option>
+              <option value="Awareness Campaigns">Awareness Campaigns</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <button type="submit" class="btn btn-primary">Filter News</button>
+          </div>
+        </form>
+
+        <div class="grid-3" id="mindwatch-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/translations-data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/accessibility.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/mindwatch.js"></script>
+</body>
+</html>

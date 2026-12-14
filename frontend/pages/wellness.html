@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wellness Corner (22 Tools) – ELEVATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <div id="site-header-slot"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">22 Interactive Self-Care Modules (A – V)</span>
+        <h1 data-i18n="section.wellnessTitle">Wellness Corner</h1>
+        <p data-i18n="section.wellnessDesc">Gentle breathing, guided meditation, 5-4-3-2-1 grounding, relaxing sounds, private on-device journaling, focus timers, and daily habit tools.</p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;background:var(--white);padding:8px 14px;border-radius:999px;border:1px solid var(--border);">
+            <input type="checkbox" id="wellness-voice-toggle" checked>
+            Enable Voice Guidance &amp; Spoken Completion Alerts
+          </label>
+          <span class="badge badge-info">Private Journal &amp; Trackers stay on your device only</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm bg-white" style="border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="tab-strip" id="wellness-quick-nav" aria-label="Jump to Wellness Module">
+          <a href="#breathing" class="tab-btn">A. Breathing</a>
+          <a href="#meditation" class="tab-btn">B. Meditation</a>
+          <a href="#grounding" class="tab-btn">C. 5-4-3-2-1 Grounding</a>
+          <a href="#pmr" class="tab-btn">D. Muscle Relaxation</a>
+          <a href="#sounds" class="tab-btn">E. Relaxing Sounds</a>
+          <a href="#journal" class="tab-btn">F. Personal Journal</a>
+          <a href="#mood" class="tab-btn">G. Mood Check-In</a>
+          <a href="#affirmations" class="tab-btn">H. Affirmations</a>
+          <a href="#worry" class="tab-btn">I. Worry to Action</a>
+          <a href="#planner" class="tab-btn">J. Self-Care Planner</a>
+          <a href="#daily-tip" class="tab-btn">K. Daily Tip</a>
+          <a href="#little-acts" class="tab-btn">L. Little Acts</a>
+          <a href="#kindness" class="tab-btn">M. Kindness</a>
+          <a href="#detox" class="tab-btn">N. Digital Detox</a>
+          <a href="#sleep" class="tab-btn">O. Sleep</a>
+          <a href="#movement" class="tab-btn">P. Movement Break</a>
+          <a href="#exam" class="tab-btn">Q. Exam Relief</a>
+          <a href="#pomodoro" class="tab-btn">R. Pomodoro</a>
+          <a href="#routine" class="tab-btn">S. Daily Routine</a>
+          <a href="#study-life" class="tab-btn">T. Study-Life Balance</a>
+          <a href="#work-break" class="tab-btn">U. Work-Break Timer</a>
+          <a href="#habits" class="tab-btn">V. Habits Tracker</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid;gap:28px;">
+
+        <!-- A. Breathing Exercises -->
+        <article class="card" id="breathing" style="padding:26px;">
+          <span class="badge badge-verified">Module A • Breathing Exercises</span>
+          <h2 style="margin-top:8px;">Guided Breathing Exercises</h2>
+          <p style="color:var(--ink-muted);">Choose a pattern, follow the animated breathing circle, and listen to optional voice instructions and the gentle completion chime.</p>
+          <div class="tab-strip" id="breath-mode-tabs">
+            <button type="button" class="tab-btn active" data-mode="deep">Deep Breathing (4-2-6)</button>
+            <button type="button" class="tab-btn" data-mode="box">Box Breathing (4-4-4-4)</button>
+            <button type="button" class="tab-btn" data-mode="478">4-7-8 Breathing</button>
+            <button type="button" class="tab-btn" data-mode="relax">Relaxation Breathing (5-5)</button>
+          </div>
+          <div class="grid-2" style="align-items:center;">
+            <div class="breath-circle-wrap">
+              <div class="breath-circle" id="breath-circle" aria-live="polite">
+                <div>
+                  <div id="breath-phase" style="font-size:1.25rem;">Ready</div>
+                  <div id="breath-step-sec" style="font-size:1.75rem;">0s</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="form-field" style="max-width:220px;margin-bottom:12px;">
+                <label for="breath-cycles">Session Cycles</label>
+                <select id="breath-cycles" class="form-control">
+                  <option value="3">3 Cycles (~1 min)</option>
+                  <option value="5" selected>5 Cycles (~2 min)</option>
+                  <option value="8">8 Cycles (~3 min)</option>
+                </select>
+              </div>
+              <p id="breath-status" style="font-weight:700;color:var(--forest);">Select a pattern and press Start.</p>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="breath-start" data-i18n="btn.start">Start</button>
+                <button type="button" class="btn btn-soft btn-sm" id="breath-pause" data-i18n="btn.pause" disabled>Pause</button>
+                <button type="button" class="btn btn-soft btn-sm" id="breath-resume" data-i18n="btn.resume" disabled>Resume</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="breath-restart" data-i18n="btn.restart">Restart</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- B. Guided Meditation -->
+        <article class="card" id="meditation" style="padding:26px;background:var(--lavender);">
+          <span class="badge badge-lavender">Module B • Guided Meditation</span>
+          <h2 style="margin-top:8px;">Guided Meditation (Audio Completion Bell &amp; Spoken Alert)</h2>
+          <p>Close your eyes safely—when your session ends, ELEVATE plays a gentle bell <strong>and speaks a clear completion announcement</strong> so you never rely on visuals alone.</p>
+          <div class="filter-bar" style="margin-bottom:16px;">
+            <div class="form-field">
+              <label for="med-theme">Meditation Theme</label>
+              <select id="med-theme" class="form-control">
+                <option value="morning">Morning Meditation (Clarity &amp; Gratitude)</option>
+                <option value="relaxation">Relaxation Meditation (Release Tension)</option>
+                <option value="sleep">Sleep Meditation (Restful Wind-Down)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="med-duration">Duration</label>
+              <select id="med-duration" class="form-control">
+                <option value="2">2 Minutes</option>
+                <option value="5" selected>5 Minutes</option>
+                <option value="10">10 Minutes</option>
+                <option value="15">15 Minutes</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="med-sound">Optional Background Sound</label>
+              <select id="med-sound" class="form-control">
+                <option value="none">Silence (Voice &amp; Bell Only)</option>
+                <option value="rain">Soft Rain</option>
+                <option value="ocean">Ocean Waves</option>
+                <option value="forest">Forest Breeze</option>
+                <option value="instrumental">Gentle Instrumental</option>
+              </select>
+            </div>
+          </div>
+          <div class="timer-display" id="med-timer-display">05:00</div>
+          <p id="med-guidance-text" style="font-weight:600;color:var(--forest-deep);">Press Start when seated comfortably. You may close your eyes.</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-sm" id="med-start">Start Meditation</button>
+            <button type="button" class="btn btn-soft btn-sm" id="med-pause" disabled>Pause</button>
+            <button type="button" class="btn btn-soft btn-sm" id="med-resume" disabled>Resume</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="med-stop">Stop &amp; Reset</button>
+          </div>
+        </article>
+
+        <!-- C. 5-4-3-2-1 Grounding & D. Muscle Relaxation -->
+        <div class="grid-2">
+          <article class="card" id="grounding" style="padding:24px;">
+            <span class="badge badge-info">Module C • 5-4-3-2-1 Grounding</span>
+            <h2 style="margin-top:8px;">5-4-3-2-1 Sensory Grounding</h2>
+            <p id="grounding-progress" style="font-weight:700;color:var(--blue-accent);">Step 1 of 5</p>
+            <div class="notice-box privacy" style="margin:12px 0;">
+              <h3 id="grounding-title">5 Things You Can See</h3>
+              <p id="grounding-desc">Look slowly around your space and silently name five objects you notice (colors, shapes, or light).</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-soft btn-sm" id="ground-prev" disabled>Previous</button>
+              <button type="button" class="btn btn-primary btn-sm" id="ground-next">Next Step</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="ground-speak">Speak Step</button>
+              <button type="button" class="btn btn-soft btn-sm" id="ground-reset">Restart</button>
+            </div>
+          </article>
+
+          <article class="card" id="pmr" style="padding:24px;">
+            <span class="badge badge-verified">Module D • Muscle Relaxation</span>
+            <h2 style="margin-top:8px;">Progressive Muscle Relaxation</h2>
+            <p id="pmr-step-label" style="font-weight:700;color:var(--forest);">Area 1 of 5: Shoulders</p>
+            <div class="notice-box" style="margin:12px 0;">
+              <p id="pmr-instruction">Gently lift your shoulders toward your ears for 5 seconds, then drop them completely and notice the warmth of release.</p>
+              <div class="timer-display" id="pmr-timer" style="font-size:1.8rem;">15s</div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="pmr-start">Start Guided Release</button>
+              <button type="button" class="btn btn-soft btn-sm" id="pmr-next">Next Body Area</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="pmr-stop">Stop</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- E. Relaxing Sounds -->
+        <article class="card" id="sounds" style="padding:26px;background:var(--soft-blue);">
+          <span class="badge badge-info">Module E • Relaxing Sounds</span>
+          <h2 style="margin-top:8px;">Calming Soundscapes &amp; Sleep Timer</h2>
+          <p>Synthesized gently in your browser—no autoplay, full volume control, and automatic fade-stop sleep timer.</p>
+          <div class="tab-strip" id="sound-buttons">
+            <button type="button" class="tab-btn" data-sound="rain">Rain</button>
+            <button type="button" class="tab-btn" data-sound="ocean">Ocean Waves</button>
+            <button type="button" class="tab-btn" data-sound="birds">Birds Chirping</button>
+            <button type="button" class="tab-btn" data-sound="forest">Forest Sounds</button>
+            <button type="button" class="tab-btn" data-sound="instrumental">Gentle Instrumental</button>
+          </div>
+          <div class="filter-bar">
+            <div class="form-field">
+              <label for="sound-volume">Volume (<span id="sound-vol-label">45%</span>)</label>
+              <input type="range" id="sound-volume" min="0" max="100" value="45">
+            </div>
+            <div class="form-field">
+              <label for="sound-sleep-min">Sleep Timer</label>
+              <select id="sound-sleep-min" class="form-control">
+                <option value="0">No Timer (Play until stopped)</option>
+                <option value="1">1 Minute (Quick test)</option>
+                <option value="10">10 Minutes</option>
+                <option value="20">20 Minutes</option>
+                <option value="30">30 Minutes</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Status: <span id="sound-status-text">Paused</span></label>
+              <button type="button" class="btn btn-danger btn-sm" id="sound-stop-btn">Pause / Stop Sound</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- F. Personal Journal & G. Mood Check-In -->
+        <div class="grid-2">
+          <article class="card" id="journal" style="padding:24px;">
+            <span class="badge badge-verified">Module F • On-Device Only</span>
+            <h2 style="margin-top:8px;">Private Personal Journal</h2>
+            <div class="notice-box privacy" style="margin-bottom:14px;">
+              <strong>100% Device-Only Privacy:</strong> Entries are saved strictly in your browser’s <code>localStorage</code> and are <strong>never uploaded</strong> to any server.
+            </div>
+            <form id="journal-form" style="display:grid;gap:10px;">
+              <div class="form-field"><label for="j-feeling">How am I feeling today?</label><input id="j-feeling" class="form-control" required placeholder="Calm, tired, hopeful..."></div>
+              <div class="form-field"><label for="j-happy">What made me happy?</label><input id="j-happy" class="form-control" placeholder="A warm conversation, tea, sunlight..."></div>
+              <div class="form-field"><label for="j-worry">What is worrying me?</label><textarea id="j-worry" class="form-control" style="min-height:70px;" placeholder="Write freely without judgement..."></textarea></div>
+              <div class="form-field"><label for="j-grateful">What am I grateful for?</label><input id="j-grateful" class="form-control" placeholder="Health, family, a helpful friend..."></div>
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-sm">Save Entry on This Device</button>
+                <button type="button" class="btn btn-danger btn-sm" id="journal-clear-all">Delete All Entries</button>
+              </div>
+            </form>
+            <div id="journal-entries-list" style="margin-top:16px;display:grid;gap:10px;"></div>
+          </article>
+
+          <article class="card" id="mood" style="padding:24px;">
+            <span class="badge badge-pink">Module G • Mood Check-In</span>
+            <h2 style="margin-top:8px;">Gentle Mood Check-In</h2>
+            <p style="color:var(--ink-muted);">Optional reflection only—no diagnosis and no risk score. Pick how you feel right now for tailored wellness suggestions.</p>
+            <div class="tab-strip" id="mood-buttons">
+              <button type="button" class="tab-btn" data-mood="happy">Happy</button>
+              <button type="button" class="tab-btn" data-mood="calm">Calm</button>
+              <button type="button" class="tab-btn" data-mood="stressed">Stressed</button>
+              <button type="button" class="tab-btn" data-mood="worried">Worried</button>
+              <button type="button" class="tab-btn" data-mood="sad">Sad</button>
+              <button type="button" class="tab-btn" data-mood="tired">Tired</button>
+            </div>
+            <div id="mood-suggestion-box" class="notice-box" hidden></div>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;">
+
+            <!-- H. Positive Affirmations -->
+            <div id="affirmations">
+              <span class="badge badge-lavender">Module H • Positive Affirmations</span>
+              <h3 style="margin-top:8px;">Daily Encouraging Affirmation</h3>
+              <blockquote id="affirmation-text" style="margin:10px 0;padding:14px;background:var(--lavender);border-radius:12px;font-weight:600;">Loading affirmation...</blockquote>
+              <div class="btn-group">
+                <button type="button" class="btn btn-soft btn-sm" id="aff-listen">Listen</button>
+                <button type="button" class="btn btn-primary btn-sm" id="aff-save">Save Favorite</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="aff-next">Next Affirmation</button>
+              </div>
+              <div id="aff-favorites" style="margin-top:12px;font-size:0.9rem;"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- I. Worry to Action & J. Self-Care Planner -->
+        <div class="grid-2">
+          <article class="card" id="worry" style="padding:24px;">
+            <span class="badge badge-info">Module I • Worry to Action</span>
+            <h2 style="margin-top:8px;">Turn Worry Into One Small Step</h2>
+            <form id="worry-form" style="display:grid;gap:10px;">
+              <div class="form-field"><label for="worry-concern">1. What is on my mind?</label><input id="worry-concern" class="form-control" required placeholder="e.g. Upcoming exam syllabus / pending bill"></div>
+              <div class="form-field"><label for="worry-control">2. What part is within my control today?</label><input id="worry-control" class="form-control" required placeholder="e.g. Revising 1 chapter / making 1 phone call"></div>
+              <div class="form-field"><label for="worry-step">3. One small practical next step (10 mins):</label><input id="worry-step" class="form-control" required placeholder="e.g. Write 5 bullet notes now"></div>
+              <button type="submit" class="btn btn-primary btn-sm">Add Action Plan (Local)</button>
+            </form>
+            <div id="worry-list" style="margin-top:14px;display:grid;gap:8px;"></div>
+          </article>
+
+          <article class="card" id="planner" style="padding:24px;">
+            <span class="badge badge-verified">Module J • Self-Care Planner</span>
+            <h2 style="margin-top:8px;">Daily, Weekly &amp; Monthly Self-Care Goals</h2>
+            <form id="selfcare-form" style="display:flex;flex-wrap:wrap;gap:8px;">
+              <select id="sc-period" class="form-control" style="max-width:130px;">
+                <option value="Daily">Daily</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+              </select>
+              <input id="sc-goal" class="form-control" style="flex:1;min-width:180px;" required placeholder="e.g. Walk 15 minutes after dinner">
+              <button type="submit" class="btn btn-primary btn-sm">Add Goal</button>
+            </form>
+            <div id="selfcare-list" style="margin-top:14px;display:grid;gap:8px;"></div>
+          </article>
+        </div>
+
+        <!-- K. Daily Tip, L. Little Acts, M. Kindness -->
+        <div class="grid-3">
+          <article class="card" id="daily-tip" style="padding:22px;">
+            <span class="badge badge-verified">Module K • Daily Tip</span>
+            <h3 style="margin-top:8px;" id="wc-tip-title">Daily Wellness Tip</h3>
+            <p id="wc-tip-body">Loading tip...</p>
+            <div class="card-footer"><button type="button" class="btn btn-soft btn-sm" id="wc-next-tip">Next Tip</button></div>
+          </article>
+
+          <article class="card" id="little-acts" style="padding:22px;">
+            <span class="badge badge-info">Module L • Little Acts Challenge</span>
+            <h3 style="margin-top:8px;">Small Refreshing Actions</h3>
+            <div id="little-acts-list" style="display:grid;gap:8px;"></div>
+          </article>
+
+          <article class="card" id="kindness" style="padding:22px;">
+            <span class="badge badge-pink">Module M • Kindness Challenge</span>
+            <h3 style="margin-top:8px;">Positive Community Kindness</h3>
+            <div id="kindness-list" style="display:grid;gap:8px;"></div>
+          </article>
+        </div>
+
+        <!-- N. Digital Detox, O. Sleep, P. Movement Break -->
+        <div class="grid-3">
+          <article class="card" id="detox" style="padding:22px;">
+            <span class="badge badge-lavender">Module N • Digital Detox</span>
+            <h3 style="margin-top:8px;">Screen-Break Timer</h3>
+            <select id="detox-mins" class="form-control" style="margin-bottom:10px;">
+              <option value="15">15 Min Screen Break</option>
+              <option value="30" selected>30 Min Screen Break</option>
+              <option value="60">60 Min Phone-Free Hour</option>
+            </select>
+            <div class="timer-display" id="detox-display" style="font-size:2rem;">30:00</div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="detox-start">Start Detox</button>
+              <button type="button" class="btn btn-soft btn-sm" id="detox-stop">Reset</button>
+            </div>
+            <p style="font-size:0.88rem;margin-top:10px;color:var(--ink-muted);">Phone-free ideas: stretch, drink water, look at distant greenery, chat with family.</p>
+          </article>
+
+          <article class="card" id="sleep" style="padding:22px;">
+            <span class="badge badge-info">Module O • Sleep &amp; Relaxation</span>
+            <h3 style="margin-top:8px;">Bedtime Routine Checklist</h3>
+            <div id="sleep-checklist" style="display:grid;gap:8px;font-size:0.93rem;">
+              <label><input type="checkbox" class="sleep-chk"> Dim bright phone/laptop screens 30 mins before bed</label>
+              <label><input type="checkbox" class="sleep-chk"> Avoid heavy caffeine late in the evening</label>
+              <label><input type="checkbox" class="sleep-chk"> Do 2 minutes of calm breathing or play ocean audio</label>
+              <label><input type="checkbox" class="sleep-chk"> Keep sleep &amp; wake times steady</label>
+            </div>
+            <div class="card-footer">
+              <a href="#sounds" class="btn btn-soft btn-sm">Open Sleep Soundscapes</a>
+            </div>
+          </article>
+
+          <article class="card" id="movement" style="padding:22px;">
+            <span class="badge badge-verified">Module P • Movement Break</span>
+            <h3 style="margin-top:8px;">Gentle Desk &amp; Stand Stretches</h3>
+            <p id="stretch-text" style="font-weight:600;">1. Roll both shoulders slowly backward 5 times.</p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="stretch-next">Next Stretch</button>
+              <button type="button" class="btn btn-soft btn-sm" id="walk-remind-btn">20m Walk Reminder</button>
+            </div>
+            <p id="walk-status" style="font-size:0.88rem;margin-top:8px;color:var(--ink-muted);"></p>
+          </article>
+        </div>
+
+        <!-- Q. Exam Stress Relief & R. Pomodoro Timer -->
+        <div class="grid-2">
+          <article class="card" id="exam" style="padding:24px;">
+            <span class="badge badge-pink">Module Q • Exam Stress Relief</span>
+            <h2 style="margin-top:8px;">Revision Planner &amp; Exam Calm</h2>
+            <form id="exam-form" style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input id="exam-subject" class="form-control" style="flex:1;min-width:150px;" required placeholder="Subject / Chapter">
+              <input id="exam-slot" class="form-control" style="max-width:150px;" required placeholder="Time (e.g. 5–6 PM)">
+              <button type="submit" class="btn btn-primary btn-sm">Add Block</button>
+            </form>
+            <div id="exam-list" style="margin-top:12px;display:grid;gap:6px;"></div>
+            <div class="notice-box" style="margin-top:14px;">
+              <strong>Exam Hall Tip:</strong> If your mind blanks out, pause for 3 slow breaths (<a href="#breathing">4-7-8 breathing</a>) and read the easiest question first.
+            </div>
+          </article>
+
+          <article class="card" id="pomodoro" style="padding:24px;background:var(--sage-soft);">
+            <span class="badge badge-verified">Module R • Focus &amp; Pomodoro</span>
+            <h2 style="margin-top:8px;">Focus &amp; Pomodoro Timer</h2>
+            <div class="tab-strip" id="pomo-modes">
+              <button type="button" class="tab-btn active" data-mins="25" data-label="Focus Session">25m Focus</button>
+              <button type="button" class="tab-btn" data-mins="5" data-label="Short Break">5m Short Break</button>
+              <button type="button" class="tab-btn" data-mins="15" data-label="Long Break">15m Long Break</button>
+            </div>
+            <div class="timer-display" id="pomo-display">25:00</div>
+            <p id="pomo-label" style="font-weight:700;">Focus Session • Completed today: <span id="pomo-count">0</span></p>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="pomo-start">Start</button>
+              <button type="button" class="btn btn-soft btn-sm" id="pomo-pause" disabled>Pause</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="pomo-reset">Reset</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- S. Daily Routine, T. Study-Life Balance, U. Work-Break, V. Habits Tracker -->
+        <div class="grid-2">
+          <article class="card" id="routine" style="padding:24px;">
+            <span class="badge badge-info">Module S • Daily Routine Planner</span>
+            <h2 style="margin-top:8px;">Daily Tasks &amp; Scheduled Breaks</h2>
+            <form id="routine-form" style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input id="routine-time" type="time" class="form-control" style="max-width:130px;" required>
+              <input id="routine-task" class="form-control" style="flex:1;min-width:170px;" required placeholder="Task or mindful break">
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+            <div id="routine-list" style="margin-top:12px;display:grid;gap:8px;"></div>
+          </article>
+
+          <article class="card" id="study-life" style="padding:24px;">
+            <span class="badge badge-lavender">Module T • Study-Life Balance</span>
+            <h2 style="margin-top:8px;">Healthy Daily Balance Check</h2>
+            <p style="color:var(--ink-muted);">Allocate hours realistically so rest and hobbies stay protected alongside study or work:</p>
+            <div style="display:grid;gap:10px;">
+              <label>Study / Work Hours: <strong id="bal-study-val">7h</strong> <input type="range" id="bal-study" min="1" max="14" value="7" class="form-control"></label>
+              <label>Sleep Hours: <strong id="bal-sleep-val">8h</strong> <input type="range" id="bal-sleep" min="4" max="11" value="8" class="form-control"></label>
+              <label>Hobbies, Outdoors &amp; Family: <strong id="bal-life-val">3h</strong> <input type="range" id="bal-life" min="0" max="8" value="3" class="form-control"></label>
+            </div>
+            <p id="bal-feedback" class="notice-box" style="margin-top:12px;"></p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card" id="work-break" style="padding:24px;">
+            <span class="badge badge-pink">Module U • Work-Break Timer</span>
+            <h2 style="margin-top:8px;">Long-Shift Work-Break Reminder</h2>
+            <p style="color:var(--ink-muted);">Helpful for drivers, office staff, factory teams, and shopkeepers working long shifts.</p>
+            <div class="filter-bar" style="padding:14px;margin-bottom:12px;">
+              <div class="form-field">
+                <label for="wb-mins">Remind Every (Minutes)</label>
+                <select id="wb-mins" class="form-control">
+                  <option value="1">1 Min (Quick Demo)</option>
+                  <option value="45" selected>45 Minutes</option>
+                  <option value="60">60 Minutes</option>
+                  <option value="90">90 Minutes</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <div class="timer-display" id="wb-display" style="font-size:1.8rem;margin:0;">45:00</div>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="wb-start">Start Work Timer</button>
+              <button type="button" class="btn btn-soft btn-sm" id="wb-reset">Stop / Reset</button>
+            </div>
+          </article>
+
+          <article class="card" id="habits" style="padding:24px;">
+            <span class="badge badge-verified">Module V • Healthy Habits Tracker</span>
+            <h2 style="margin-top:8px;">Daily Hydration, Walking &amp; Sleep Habits</h2>
+            <p style="color:var(--ink-muted);">Stored privately on your device—celebrate small consistent steps.</p>
+            <div style="display:grid;gap:12px;" id="habits-controls">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>Water Glasses Today: <strong id="hab-water">0</strong> / 8</span>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-soft btn-sm" id="hab-water-minus">-1</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="hab-water-plus">+1 Glass</button>
+                </div>
+              </div>
+              <label><input type="checkbox" id="hab-walk"> 15+ minutes walking or gentle movement</label>
+              <label><input type="checkbox" id="hab-sleep"> Kept regular bedtime routine</label>
+              <label><input type="checkbox" id="hab-connect"> Connected warmly with a friend or family member</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="hab-reset">Reset Today’s Habits</button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/translations-data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/accessibility.js"></script>
+  <script src="/js/audio-engine.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/wellness.js"></script>
+</body>
+</html>

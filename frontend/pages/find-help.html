@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Help – Verified Indian Helpline Directory & Smart Support Finder – ELEVATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <div id="site-header-slot"></div>
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">TrustTrack Verified • No Registration Required</span>
+        <h1 data-i18n="section.findHelpTitle">Find Verified Help Across India</h1>
+        <p data-i18n="section.findHelpDesc">Search official government, NIMHANS, and trusted non-profit helplines by location, language, and support category.</p>
+      </div>
+    </section>
+
+    <!-- Emergency Callout -->
+    <section class="section-sm bg-white" style="border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="notice-box warning" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div>
+            <strong>Need immediate support right now?</strong> Call India’s 24/7 toll-free <strong>Tele-MANAS</strong> at <a href="tel:14416"><strong>14416</strong></a> or <a href="tel:18008914416"><strong>1800-891-4416</strong></a>, or Emergency Response <a href="tel:112"><strong>112</strong></a>.
+          </div>
+          <a href="tel:14416" class="btn btn-primary btn-sm">Call 14416 Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Support Finder -->
+    <section class="section-sm bg-sage" id="smart-finder">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:20px;">
+          <span class="eyebrow">Section 10 • Smart Support Finder</span>
+          <h2>Smart Support Finder</h2>
+          <p>Select your location, preferred language, and type of support to quickly see the most relevant verified helplines and professional care options.</p>
+        </div>
+        <form class="filter-bar" id="smart-finder-form">
+          <div class="form-field">
+            <label for="sf-state">Your State / Region</label>
+            <select id="sf-state" class="form-control">
+              <option value="all">Anywhere in India (Pan-India)</option>
+              <option value="Karnataka">Karnataka (incl. Gubbi / Tumakuru / Bengaluru)</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sf-lang">Preferred Language</label>
+            <select id="sf-lang" class="form-control">
+              <option value="all">Any Language</option>
+              <option value="English">English</option>
+              <option value="Kannada">Kannada</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Malayalam">Malayalam</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sf-cat">Support Category</label>
+            <select id="sf-cat" class="form-control">
+              <option value="all">All Support Types</option>
+              <option value="crisis-support">Crisis &amp; Suicide Prevention</option>
+              <option value="general-counselling">General Mental Health Counselling</option>
+              <option value="youth-student">Youth &amp; Student Support</option>
+              <option value="specialist-institute">Clinical / Specialist Institute</option>
+              <option value="emergency-services">Immediate Emergency Rescue</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <button type="submit" class="btn btn-primary">Find Matching Support</button>
+          </div>
+        </form>
+        <div id="sf-recommendation" class="notice-box privacy" hidden></div>
+      </div>
+    </section>
+
+    <!-- Full Searchable Directory -->
+    <section class="section">
+      <div class="container">
+        <h2>Verified Helpline Directory</h2>
+        <form class="filter-bar" id="dir-filter-form" role="search">
+          <div class="form-field">
+            <label for="dir-q">Search Organization, Phone, or City</label>
+            <input type="search" id="dir-q" class="form-control" placeholder="Search Tele-MANAS, 14416, NIMHANS, Sahai...">
+          </div>
+          <div class="form-field">
+            <label for="dir-status">Verification Status</label>
+            <select id="dir-status" class="form-control">
+              <option value="all">All Statuses</option>
+              <option value="verified" selected>Verified Only</option>
+              <option value="pending">Pending Verification</option>
+              <option value="outdated">Outdated</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <button type="submit" class="btn btn-primary">Apply Filter</button>
+          </div>
+          <div class="form-field">
+            <button type="button" class="btn btn-soft" id="dir-reset-btn">Reset Filters</button>
+          </div>
+        </form>
+
+        <div class="grid-3" id="helplines-directory-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="helpline-modal" role="dialog" aria-modal="true" aria-labelledby="helpline-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="helpline-modal-close" aria-label="Close details">&times;</button>
+      <div id="helpline-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-slot"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/translations-data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/accessibility.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/find-help.js"></script>
+</body>
+</html>

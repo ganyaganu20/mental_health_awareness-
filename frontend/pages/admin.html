@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard & TrustTrack – ELEVATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <div id="site-header-slot"></div>
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+        <div>
+          <span class="eyebrow">Protected Governance Portal</span>
+          <h1>ELEVATE Admin Dashboard &amp; TrustTrack</h1>
+          <p>Manage verified Indian helplines, verification audit logs, MindWatch news, articles, wellness tools, activities, FAQs, translations, and media.</p>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" id="admin-logout-btn" hidden>Sign Out</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Login View -->
+        <div id="admin-login-view" class="card" style="max-width:480px;margin:0 auto;padding:28px;">
+          <h2>Administrator Sign In</h2>
+          <p style="color:var(--ink-muted);">Public visitors never need to log in. Only project verifiers and editors sign in here.</p>
+          <form id="admin-login-form" style="display:grid;gap:14px;">
+            <div class="form-field">
+              <label for="login-username">Username or Email</label>
+              <input id="login-username" class="form-control" required autocomplete="username" placeholder="admin">
+            </div>
+            <div class="form-field">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" class="form-control" required autocomplete="current-password" placeholder="Enter admin password">
+            </div>
+            <div id="login-error" class="notice-box warning" hidden></div>
+            <button type="submit" class="btn btn-primary">Sign In to Admin Dashboard</button>
+          </form>
+        </div>
+
+        <!-- Authenticated Dashboard View -->
+        <div id="admin-dashboard-view" hidden>
+          <div class="grid-4" id="admin-stats-grid" style="margin-bottom:26px;"></div>
+
+          <div class="tab-strip" id="admin-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="trusttrack">TrustTrack &amp; Helplines</button>
+            <button type="button" class="tab-btn" data-tab="news">MindWatch News</button>
+            <button type="button" class="tab-btn" data-tab="articles">Articles</button>
+            <button type="button" class="tab-btn" data-tab="wellness">Wellness, Posters &amp; Video</button>
+            <button type="button" class="tab-btn" data-tab="activities">Activities</button>
+            <button type="button" class="tab-btn" data-tab="faqs">FAQs</button>
+            <button type="button" class="tab-btn" data-tab="translations">Translations (6 Langs)</button>
+          </div>
+
+          <div id="admin-feedback" class="notice-box" hidden style="margin-bottom:18px;"></div>
+
+          <!-- Tab: TrustTrack & Helplines -->
+          <section class="admin-panel" id="tab-trusttrack">
+            <div class="grid-2" style="margin-bottom:24px;">
+              <form id="helpline-form" class="card" style="padding:22px;display:grid;gap:10px;">
+                <h3 id="hl-form-title">Add / Edit Helpline</h3>
+                <input type="hidden" id="hl-id">
+                <div class="form-field"><label for="hl-org">Organization Name *</label><input id="hl-org" class="form-control" required></div>
+                <div class="grid-2" style="gap:10px;">
+                  <div class="form-field"><label for="hl-phone">Phone Number *</label><input id="hl-phone" class="form-control" required></div>
+                  <div class="form-field"><label for="hl-alt">Alternate Phone</label><input id="hl-alt" class="form-control"></div>
+                </div>
+                <div class="grid-2" style="gap:10px;">
+                  <div class="form-field"><label for="hl-state">State / Location *</label><input id="hl-state" class="form-control" value="Pan-India" required></div>
+                  <div class="form-field"><label for="hl-city">City</label><input id="hl-city" class="form-control"></div>
+                </div>
+                <div class="form-field"><label for="hl-langs">Languages *</label><input id="hl-langs" class="form-control" value="English, Kannada, Hindi" required></div>
+                <div class="grid-2" style="gap:10px;">
+                  <div class="form-field"><label for="hl-support">Support Type *</label><input id="hl-support" class="form-control" required placeholder="General Counselling"></div>
+                  <div class="form-field"><label for="hl-hours">Operating Hours *</label><input id="hl-hours" class="form-control" value="24/7" required></div>
+                </div>
+                <div class="form-field"><label for="hl-source">Official Source URL *</label><input id="hl-source" type="url" class="form-control" required placeholder="https://..."></div>
+                <div class="form-field"><label for="hl-desc">Description</label><textarea id="hl-desc" class="form-control" style="min-height:66px;"></textarea></div>
+                <div class="grid-2" style="gap:10px;">
+                  <div class="form-field">
+                    <label for="hl-status">Initial Verification Status</label>
+                    <select id="hl-status" class="form-control">
+                      <option value="pending">Pending</option>
+                      <option value="verified">Verified</option>
+                      <option value="outdated">Outdated</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label style="margin-top:26px;"><input type="checkbox" id="hl-tollfree"> Toll-Free Number</label>
+                  </div>
+                </div>
+                <div class="btn-group">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Helpline</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="hl-reset-form">Clear Form</button>
+                </div>
+              </form>
+
+              <form id="verify-form" class="card" style="padding:22px;display:grid;gap:10px;">
+                <h3>TrustTrack Verification Check</h3>
+                <p style="font-size:0.9rem;color:var(--ink-muted);">Select a helpline from the table below to record a verification check and update its audit log.</p>
+                <input type="hidden" id="vf-id">
+                <div class="form-field"><label for="vf-org">Selected Helpline</label><input id="vf-org" class="form-control" readonly placeholder="Click 'Verify' on any helpline row"></div>
+                <div class="grid-2" style="gap:10px;">
+                  <div class="form-field">
+                    <label for="vf-status">New Verification Status</label>
+                    <select id="vf-status" class="form-control">
+                      <option value="verified">Verified</option>
+                      <option value="pending">Pending</option>
+                      <option value="outdated">Outdated</option>
+                    </select>
+                  </div>
+                  <div class="form-field"><label for="vf-date">Verified On</label><input id="vf-date" type="date" class="form-control" required></div>
+                </div>
+                <div class="form-field"><label for="vf-next">Next Re-verify Date</label><input id="vf-next" type="date" class="form-control"></div>
+                <div class="form-field"><label for="vf-source">Official Source Checked *</label><input id="vf-source" type="url" class="form-control" required placeholder="https://..."></div>
+                <div class="form-field"><label for="vf-notes">Verification Notes *</label><textarea id="vf-notes" class="form-control" required placeholder="Confirmed active number and hours on official website..."></textarea></div>
+                <button type="submit" class="btn btn-primary btn-sm">Record Verification Log</button>
+              </form>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+              <h3>Helplines &amp; Re-verification Queue</h3>
+              <div class="btn-group">
+                <button type="button" class="btn btn-soft btn-sm" id="filter-all-hl">Show All</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="filter-reverify-hl">Needs Re-verification Only</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="admin-helplines-table"></div>
+          </section>
+
+          <!-- Tab: MindWatch News -->
+          <section class="admin-panel" id="tab-news" hidden>
+            <form id="news-form" class="card" style="padding:22px;display:grid;gap:10px;margin-bottom:20px;">
+              <h3>Publish MindWatch News Item (Verified Sources Only)</h3>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-field"><label for="nw-headline">Headline *</label><input id="nw-headline" class="form-control" required></div>
+                <div class="form-field">
+                  <label for="nw-tag">Topic Tag *</label>
+                  <select id="nw-tag" class="form-control">
+                    <option value="Indian Mental Health News">Indian Mental Health News</option>
+                    <option value="Government Initiatives">Government Initiatives</option>
+                    <option value="WHO Updates">WHO Updates</option>
+                    <option value="Workplace Wellness">Workplace Wellness</option>
+                    <option value="Student Mental Health">Student Mental Health</option>
+                    <option value="Awareness Campaigns">Awareness Campaigns</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field"><label for="nw-summary">Summary *</label><textarea id="nw-summary" class="form-control" required></textarea></div>
+              <div class="grid-3" style="gap:10px;">
+                <div class="form-field"><label for="nw-date">Publication Date *</label><input id="nw-date" type="date" class="form-control" required></div>
+                <div class="form-field"><label for="nw-source">Source Name *</label><input id="nw-source" class="form-control" required placeholder="WHO / MoHFW"></div>
+                <div class="form-field"><label for="nw-url">Original Source URL *</label><input id="nw-url" type="url" class="form-control" required placeholder="https://..."></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="max-width:220px;">Publish News Item</button>
+            </form>
+            <div class="table-wrap" id="admin-news-table"></div>
+          </section>
+
+          <!-- Tab: Articles -->
+          <section class="admin-panel" id="tab-articles" hidden>
+            <form id="article-form" class="card" style="padding:22px;display:grid;gap:10px;margin-bottom:20px;">
+              <h3>Add Educational Article</h3>
+              <div class="grid-3" style="gap:10px;">
+                <div class="form-field"><label for="ar-slug">Slug (lowercase-hyphens) *</label><input id="ar-slug" class="form-control" required placeholder="e.g. exam-calm"></div>
+                <div class="form-field"><label for="ar-title">Title *</label><input id="ar-title" class="form-control" required></div>
+                <div class="form-field">
+                  <label for="ar-type">Section Type</label>
+                  <select id="ar-type" class="form-control">
+                    <option value="understand">Understand Mental Health</option>
+                    <option value="everyone">Mental Health for Everyone</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field"><label for="ar-summary">Summary *</label><textarea id="ar-summary" class="form-control" required></textarea></div>
+              <div class="form-field"><label for="ar-explain">Simple Explanation / Overview *</label><textarea id="ar-explain" class="form-control" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-sm" style="max-width:220px;">Create Article</button>
+            </form>
+            <div class="table-wrap" id="admin-articles-table"></div>
+          </section>
+
+          <!-- Tab: Wellness, Posters & Intro Video -->
+          <section class="admin-panel" id="tab-wellness" hidden>
+            <div class="grid-2" style="margin-bottom:20px;">
+              <form id="media-upload-form" class="card" style="padding:22px;display:grid;gap:10px;">
+                <h3>Upload 1-Minute Intro Video, Poster, or Image</h3>
+                <div class="form-field"><label for="media-file">Choose File (.mp4, .webm, .jpg, .png, .svg, .pdf)</label><input id="media-file" type="file" class="form-control" required></div>
+                <button type="submit" class="btn btn-primary btn-sm">Upload File to Server</button>
+                <div id="media-upload-result" class="notice-box" hidden></div>
+                <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;">
+                <div class="form-field"><label for="intro-video-url">Permanent Homepage 1-Minute Video URL</label><input id="intro-video-url" class="form-control" placeholder="/uploads/...mp4 or https://..."></div>
+                <button type="button" class="btn btn-secondary btn-sm" id="save-intro-video-btn">Save Homepage Intro Video</button>
+              </form>
+
+              <form id="wellness-form" class="card" style="padding:22px;display:grid;gap:10px;">
+                <h3>Add Wellness Resource (Tip, Affirmation, Myth vs Fact, Glossary)</h3>
+                <div class="form-field">
+                  <label for="wr-type">Resource Type</label>
+                  <select id="wr-type" class="form-control">
+                    <option value="daily_tip">Daily Tip</option>
+                    <option value="affirmation">Positive Affirmation</option>
+                    <option value="little_act">Little Acts Challenge</option>
+                    <option value="kindness_act">Kindness Challenge</option>
+                    <option value="myth_fact">Myth vs Fact</option>
+                    <option value="glossary">Glossary Term</option>
+                  </select>
+                </div>
+                <div class="form-field"><label for="wr-title">Title / Term / Statement *</label><input id="wr-title" class="form-control" required></div>
+                <div class="form-field"><label for="wr-content">Content / Explanation *</label><textarea id="wr-content" class="form-control" required></textarea></div>
+                <button type="submit" class="btn btn-primary btn-sm">Add Wellness Resource</button>
+              </form>
+            </div>
+            <div class="table-wrap" id="admin-wellness-table"></div>
+          </section>
+
+          <!-- Tab: Activities -->
+          <section class="admin-panel" id="tab-activities" hidden>
+            <form id="activity-form" class="card" style="padding:22px;display:grid;gap:10px;margin-bottom:20px;">
+              <h3>Add Community Activity / Workshop / Story of Hope</h3>
+              <div class="grid-3" style="gap:10px;">
+                <div class="form-field"><label for="ac-title">Title *</label><input id="ac-title" class="form-control" required></div>
+                <div class="form-field">
+                  <label for="ac-type">Type</label>
+                  <select id="ac-type" class="form-control">
+                    <option value="workshop">Workshop</option>
+                    <option value="seminar">Seminar</option>
+                    <option value="college_activity">College Activity</option>
+                    <option value="outreach">Community Outreach</option>
+                    <option value="story_of_hope">Story of Hope</option>
+                    <option value="poster_campaign">Awareness Poster Campaign</option>
+                    <option value="educational_event">Educational Event</option>
+                  </select>
+                </div>
+                <div class="form-field"><label for="ac-date">Event Date</label><input id="ac-date" type="date" class="form-control"></div>
+              </div>
+              <div class="form-field"><label for="ac-loc">Location</label><input id="ac-loc" class="form-control" value="CIT Campus, Gubbi"></div>
+              <div class="form-field"><label for="ac-summary">Summary *</label><textarea id="ac-summary" class="form-control" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-sm" style="max-width:220px;">Publish Activity</button>
+            </form>
+            <div class="table-wrap" id="admin-activities-table"></div>
+          </section>
+
+          <!-- Tab: FAQs -->
+          <section class="admin-panel" id="tab-faqs" hidden>
+            <form id="faq-form" class="card" style="padding:22px;display:grid;gap:10px;margin-bottom:20px;">
+              <h3>Add Educational FAQ</h3>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-field"><label for="fq-topic">Topic Slug (e.g. stress, anxiety, general)</label><input id="fq-topic" class="form-control" value="general" required></div>
+                <div class="form-field"><label for="fq-question">Question *</label><input id="fq-question" class="form-control" required></div>
+              </div>
+              <div class="form-field"><label for="fq-answer">Answer *</label><textarea id="fq-answer" class="form-control" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-sm" style="max-width:200px;">Add FAQ</button>
+            </form>
+            <div class="table-wrap" id="admin-faqs-table"></div>
+          </section>
+
+          <!-- Tab: Translations -->
+          <section class="admin-panel" id="tab-translations" hidden>
+            <form id="translation-form" class="card" style="padding:22px;display:grid;gap:10px;margin-bottom:20px;">
+              <h3>Add / Update Six-Language Translation in MySQL</h3>
+              <div class="grid-3" style="gap:10px;">
+                <div class="form-field"><label for="tr-key">Translation Key *</label><input id="tr-key" class="form-control" required placeholder="e.g. hero.tagline"></div>
+                <div class="form-field">
+                  <label for="tr-lang">Language</label>
+                  <select id="tr-lang" class="form-control">
+                    <option value="en">English (en)</option>
+                    <option value="kn">Kannada (kn)</option>
+                    <option value="hi">Hindi (hi)</option>
+                    <option value="te">Telugu (te)</option>
+                    <option value="ta">Tamil (ta)</option>
+                    <option value="ml">Malayalam (ml)</option>
+                  </select>
+                </div>
+                <div class="form-field"><label for="tr-group">Group</label><input id="tr-group" class="form-control" value="ui"></div>
+              </div>
+              <div class="form-field"><label for="tr-text">Translated Text *</label><textarea id="tr-text" class="form-control" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-sm" style="max-width:220px;">Save Translation</button>
+            </form>
+            <div class="table-wrap" id="admin-translations-table"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/translations-data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/accessibility.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

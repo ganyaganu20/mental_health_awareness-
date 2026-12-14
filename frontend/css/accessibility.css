@@ -1,0 +1,59 @@
+/* ==========================================================================
+   ELEVATE Accessibility Modes: High Contrast & Font Scaling
+   ========================================================================== */
+
+body.high-contrast {
+  --cream: #ffffff;
+  --cream-deep: #f0f0f0;
+  --sage-soft: #eef5ee;
+  --soft-blue: #e8f1ff;
+  --soft-pink: #ffeef2;
+  --lavender: #f1ecff;
+  --ink: #000000;
+  --ink-muted: #1a1a1a;
+  --border: #222222;
+  --forest: #0a2e12;
+  --forest-deep: #000000;
+}
+
+body.high-contrast .card,
+body.high-contrast .filter-bar,
+body.high-contrast .notice-box {
+  border-width: 2px;
+  border-color: #000000;
+}
+
+body.high-contrast .btn-primary {
+  background: #000000;
+  color: #ffff00;
+  border-color: #000000;
+}
+
+body.high-contrast .btn-secondary {
+  background: #ffffff;
+  color: #000000;
+  border-color: #000000;
+}
+
+body.high-contrast a:focus-visible,
+body.high-contrast button:focus-visible,
+body.high-contrast input:focus-visible,
+body.high-contrast select:focus-visible,
+body.high-contrast textarea:focus-visible {
+  outline: 4px solid #ffbf00;
+  outline-offset: 3px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card,
+  .btn,
+  .breath-circle,
+  .fade-in {
+    transition: none !important;
+    animation: none !important;
+  }
+}

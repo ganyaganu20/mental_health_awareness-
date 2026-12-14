@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment & Secrets
+.env
+backend/.env
+
+# Local SQLite database & lock files (generated via npm run init-db)
+database/*.sqlite
+database/*.sqlite-wal
+database/*.sqlite-shm
+
+# User-uploaded media
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

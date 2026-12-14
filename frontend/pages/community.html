@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Community – ELEVATE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <div id="site-header-slot"></div>
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">CIT Gubbi CSE Community &amp; Societal Project</span>
+        <h1 data-i18n="section.activitiesTitle">Our Community &amp; Activities</h1>
+        <p data-i18n="section.activitiesDesc">Awareness programmes, campus workshops, rural outreach, awareness posters, and illustrative Stories of Hope.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice-box" style="margin-bottom:22px;">
+          <strong>Transparency Note:</strong> Planned or sample CIT Gubbi societal project templates are clearly labelled <code>[Sample Initiative]</code> or <code>[Sample Reflection]</code>. Real workshops, photos, and permission-based community stories are published by project administrators in the Admin Dashboard.
+        </div>
+
+        <div class="tab-strip" id="community-filter-tabs">
+          <button type="button" class="tab-btn active" data-type="all">All Activities</button>
+          <button type="button" class="tab-btn" data-type="college_activity">College Activities</button>
+          <button type="button" class="tab-btn" data-type="outreach">Community Outreach</button>
+          <button type="button" class="tab-btn" data-type="workshop">Workshops &amp; Seminars</button>
+          <button type="button" class="tab-btn" data-type="story_of_hope">Stories of Hope</button>
+        </div>
+
+        <div class="grid-3" id="community-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/translations-data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/accessibility.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/community.js"></script>
+</body>
+</html>
